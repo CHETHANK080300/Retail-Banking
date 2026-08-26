@@ -1,0 +1,14 @@
+.dart_tool/
+.fvm/
+.idea/
+.vscode/
+.packages
+.pub-cache/
+.pub/
+build/
+ios/
+android/
+web/
+windows/
+linux/
+macos/
