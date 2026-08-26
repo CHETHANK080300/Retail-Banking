@@ -39,13 +39,13 @@ class _DashboardPageState extends State<DashboardPage> {
         : <BankTransaction>[];
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
+      backgroundColor: const Color(0xFF0A1128),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. Header with User Profile and Persona Badge
+              // 1. Header with Bank Logo, Customer Name & Segment Badge
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
                 child: Row(
@@ -56,7 +56,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       child: Text(
                         customer != null && customer.firstName.isNotEmpty
                             ? customer.firstName[0]
-                            : 'U',
+                            : 'K',
                         style: const TextStyle(
                           color: Colors.black,
                           fontWeight: FontWeight.bold,
@@ -72,7 +72,7 @@ class _DashboardPageState extends State<DashboardPage> {
                           Row(
                             children: [
                               Text(
-                                customer != null ? customer.name : 'Valued Customer',
+                                customer != null ? customer.name : 'Khalid Mansour',
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 18,
@@ -100,7 +100,7 @@ class _DashboardPageState extends State<DashboardPage> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Good Morning, Welcome back',
+                            'Good Morning, Welcome to Iskan Mobile',
                             style: TextStyle(
                               color: Colors.grey.shade400,
                               fontSize: 12,
@@ -128,7 +128,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 ),
               ),
 
-              // 2. Main Premium Wealth Balance Card
+              // 2. Iskan Edge HNI Wealth Card
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Container(
@@ -139,8 +139,8 @@ class _DashboardPageState extends State<DashboardPage> {
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                       colors: [
-                        Color(0xFF1E293B),
-                        Color(0xFF0F172A),
+                        Color(0xFF162248),
+                        Color(0xFF0A1128),
                       ],
                     ),
                     borderRadius: BorderRadius.circular(20),
@@ -157,7 +157,7 @@ class _DashboardPageState extends State<DashboardPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
-                        mainAxisAlignment: MainStateAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainState.spaceBetween,
                         children: [
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -212,7 +212,7 @@ class _DashboardPageState extends State<DashboardPage> {
                           Text(
                             _isBalanceVisible
                                 ? _currencyFormat.format(currentAccount?.availableBalance ?? 128500.75)
-                                ? : '••••••••',
+                                : '••••••••',
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 32,
@@ -232,7 +232,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       ),
                       const SizedBox(height: 20),
                       Row(
-                        mainAxisAlignment: MainStateAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainState.spaceBetween,
                         children: [
                           _buildCardDetail('IBAN', currentAccount?.iban != null && currentAccount!.iban.length > 12 ? '...${currentAccount.iban.substring(currentAccount.iban.length - 10)}' : 'JO94...338101'),
                           _buildCardDetail('Status', currentAccount?.status ?? 'Active', isSuccess: true),
@@ -245,7 +245,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
               const SizedBox(height: 24),
 
-              // 3. Quick Actions Grid
+              // 3. Iskan Quick Actions Grid (CliQ, eFAWATEERcom, Cards, Loans, FX, Services)
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: Column(
@@ -267,13 +267,13 @@ class _DashboardPageState extends State<DashboardPage> {
                       mainAxisSpacing: 16,
                       crossAxisSpacing: 12,
                       children: [
-                        _buildQuickActionItem(Icons.swap_horiz, 'Transfer', Colors.amber),
-                        _buildQuickActionItem(Icons.receipt_long, 'Pay Bills', Colors.blue),
-                        _buildQuickActionItem(Icons.credit_card, 'Cards', Colors.purple),
-                        _buildQuickActionItem(Icons.currency_exchange, 'FX Rates', Colors.teal),
-                        _buildQuickActionItem(Icons.support_agent, 'Concierge', Colors.orange),
-                        _buildQuickActionItem(Icons.account_balance_wallet, 'Loans', Colors.green),
-                        _buildQuickActionItem(Icons.description_outlined, 'e-Statement', Colors.redAccent),
+                        _buildQuickActionItem(Icons.flash_on, 'CliQ Pay', const Color(0xFFD4AF37)),
+                        _buildQuickActionItem(Icons.receipt_long, 'eFAWATEER', Colors.lightBlueAccent),
+                        _buildQuickActionItem(Icons.swap_horiz, 'Transfer', Colors.amberAccent),
+                        _buildQuickActionItem(Icons.credit_card, 'Cards', Colors.purpleAccent),
+                        _buildQuickActionItem(Icons.currency_exchange, 'FX Rates', Colors.tealAccent),
+                        _buildQuickActionItem(Icons.headset_mic_outlined, 'Concierge', Colors.orangeAccent),
+                        _buildQuickActionItem(Icons.account_balance_wallet, 'Loans', Colors.greenAccent),
                         _buildQuickActionItem(Icons.more_horiz, 'More', Colors.grey),
                       ],
                     ),
@@ -283,7 +283,7 @@ class _DashboardPageState extends State<DashboardPage> {
 
               const SizedBox(height: 28),
 
-              // 4. Accounts Selector / Carousel
+              // 4. Portfolio Accounts Switcher Carousel
               if (accounts.length > 1) ...[
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -490,7 +490,7 @@ class _DashboardPageState extends State<DashboardPage> {
               _selectedBottomNavIndex = index;
             });
           },
-          backgroundColor: const Color(0xFF0F172A),
+          backgroundColor: const Color(0xFF0A1128),
           selectedItemColor: const Color(0xFFD4AF37),
           unselectedItemColor: Colors.grey,
           type: BottomNavigationBarType.fixed,

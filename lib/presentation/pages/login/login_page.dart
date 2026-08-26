@@ -21,6 +21,7 @@ class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMix
   final List<FocusNode> _mpinFocusNodes = List.generate(4, (_) => FocusNode());
 
   bool _obscurePassword = true;
+  bool _rememberUsername = true;
   String? _errorMessage;
 
   @override
@@ -63,7 +64,7 @@ class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMix
         (route) => false,
       );
     } else {
-      setState(() => _errorMessage = "Invalid credentials. Try username: khalid.m / Demo@123");
+      setState(() => _errorMessage = "Invalid credentials. Try: khalid.m / Demo@123");
     }
   }
 
@@ -86,14 +87,14 @@ class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMix
         (route) => false,
       );
     } else {
-      setState(() => _errorMessage = "Invalid MPIN. Try default MPIN: 4567 or 1234");
+      setState(() => _errorMessage = "Invalid MPIN. Default MPIN: 4567");
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
+      backgroundColor: const Color(0xFF0A1128),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -115,16 +116,16 @@ class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMix
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Welcome Back',
+                'Log In',
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 26,
+                  fontSize: 28,
                   fontWeight: FontWeight.bold,
                 ),
               ),
               const SizedBox(height: 6),
               Text(
-                'Sign in to manage your finances',
+                'Welcome back to Iskan Mobile Banking',
                 style: TextStyle(
                   color: Colors.grey.shade400,
                   fontSize: 14,
@@ -173,11 +174,11 @@ class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMix
               ],
 
               SizedBox(
-                height: 280,
+                height: 310,
                 child: TabBarView(
                   controller: _tabController,
                   children: [
-                    // Password Form
+                    // Password Login Form
                     Column(
                       children: [
                         TextField(
@@ -227,20 +228,40 @@ class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMix
                             ),
                           ),
                         ),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: TextButton(
-                            onPressed: () {},
-                            child: const Text(
-                              'Forgot Password?',
-                              style: TextStyle(color: Color(0xFFD4AF37), fontSize: 13),
+                        Row(
+                          mainAxisAlignment: MainState.spaceBetween,
+                          children: [
+                            Row(
+                              children: [
+                                Checkbox(
+                                  value: _rememberUsername,
+                                  activeColor: const Color(0xFFD4AF37),
+                                  checkColor: Colors.black,
+                                  onChanged: (val) {
+                                    setState(() {
+                                      _rememberUsername = val ?? true;
+                                    });
+                                  },
+                                ),
+                                const Text(
+                                  'Remember Username',
+                                  style: TextStyle(color: Colors.white, fontSize: 13),
+                                ),
+                              ],
                             ),
-                          ),
+                            TextButton(
+                              onPressed: () {},
+                              child: const Text(
+                                'Forgot Password?',
+                                style: TextStyle(color: Color(0xFFD4AF37), fontSize: 13),
+                              ),
+                            ),
+                          ],
                         ),
                         const SizedBox(height: 12),
                         SizedBox(
                           width: double.infinity,
-                          height: 50,
+                          height: 52,
                           child: ElevatedButton(
                             onPressed: _handlePasswordLogin,
                             style: ElevatedButton.styleFrom(
@@ -251,7 +272,7 @@ class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMix
                               ),
                             ),
                             child: const Text(
-                              'SIGN IN',
+                              'LOG IN',
                               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                             ),
                           ),
@@ -259,7 +280,7 @@ class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMix
                       ],
                     ),
 
-                    // MPIN Form
+                    // MPIN Login Form
                     Column(
                       children: [
                         const Text(
@@ -268,11 +289,11 @@ class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMix
                         ),
                         const SizedBox(height: 24),
                         Row(
-                          mainAxisAlignment: MainStateAxisAlignment.spaceEvenly,
+                          mainAxisAlignment: MainState.spaceEvenly,
                           children: List.generate(4, (index) {
                             return SizedBox(
-                              width: 55,
-                              height: 60,
+                              width: 58,
+                              height: 62,
                               child: TextField(
                                 controller: _mpinControllers[index],
                                 focusNode: _mpinFocusNodes[index],
@@ -282,7 +303,7 @@ class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMix
                                 maxLength: 1,
                                 style: const TextStyle(
                                   color: Colors.white,
-                                  fontSize: 22,
+                                  fontSize: 24,
                                   fontWeight: FontWeight.bold,
                                 ),
                                 decoration: InputDecoration(
@@ -308,10 +329,10 @@ class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMix
                             );
                           }),
                         ),
-                        const SizedBox(height: 32),
+                        const SizedBox(height: 36),
                         SizedBox(
                           width: double.infinity,
-                          height: 50,
+                          height: 52,
                           child: ElevatedButton(
                             onPressed: _handleMPINLogin,
                             style: ElevatedButton.styleFrom(
@@ -322,7 +343,7 @@ class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMix
                               ),
                             ),
                             child: const Text(
-                              'VERIFY & SIGN IN',
+                              'VERIFY & LOG IN',
                               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
                             ),
                           ),
@@ -333,33 +354,32 @@ class _LoginPageState extends State<LoginPage> with SingleTickerProviderStateMix
                 ),
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 10),
               Center(
                 child: Column(
                   children: [
                     IconButton(
-                      iconSize: 48,
+                      iconSize: 52,
                       icon: const Icon(Icons.fingerprint, color: Color(0xFFD4AF37)),
                       onPressed: () {
-                        // Biometric quick login demo
                         _usernameController.text = "khalid.m";
                         _passwordController.text = "Demo@123";
                         _handlePasswordLogin();
                       },
                     ),
                     const Text(
-                      'Tap to login with Biometrics',
+                      'Touch Sensor for Biometric Login',
                       style: TextStyle(color: Colors.grey, fontSize: 12),
                     ),
                   ],
                 ),
               ),
 
-              const SizedBox(height: 30),
+              const SizedBox(height: 28),
               Row(
-                mainAxisAlignment: MainStateAxisAlignment.center,
+                mainAxisAlignment: MainState.center,
                 children: [
-                  Text("Don't have an account? ", style: TextStyle(color: Colors.grey.shade400)),
+                  Text("Not registered for mobile banking? ", style: TextStyle(color: Colors.grey.shade400)),
                   GestureDetector(
                     onTap: () {
                       Navigator.pushReplacement(

@@ -4,8 +4,15 @@ import 'package:flutter/material.dart';
 import 'login_page.dart';
 import '../register/register_flow_page.dart';
 
-class LoginLaunchPage extends StatelessWidget {
+class LoginLaunchPage extends StatefulWidget {
   const LoginLaunchPage({super.key});
+
+  @override
+  State<LoginLaunchPage> createState() => _LoginLaunchPageState();
+}
+
+class _LoginLaunchPageState extends State<LoginLaunchPage> {
+  String _selectedLang = 'EN';
 
   @override
   Widget build(BuildContext context) {
@@ -16,76 +23,128 @@ class LoginLaunchPage extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFF0F172A),
-              Color(0xFF1E293B),
-              Color(0xFF0F172A),
+              Color(0xFF0A1128),
+              Color(0xFF101B3B),
+              Color(0xFF0A1128),
             ],
           ),
         ),
         child: SafeArea(
           child: Column(
             children: [
-              const SizedBox(height: 30),
-              // Header logo
-              Center(
-                child: Image.asset(
-                  'assets/logo-main.png',
-                  height: 60,
-                  errorBuilder: (context, error, stackTrace) => Image.asset(
-                    'assets/logo-icon.png',
-                    height: 50,
+              // Top Bar with Language Switcher
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                child: Row(
+                  mainAxisAlignment: MainStateAxisAlignment.spaceBetween,
+                  children: [
+                    Image.asset(
+                      'assets/logo-icon.png',
+                      height: 36,
+                      errorBuilder: (context, error, stackTrace) =>
+                          const Icon(Icons.account_balance, color: Color(0xFFD4AF37)),
+                    ),
+                    InkWell(
+                      onTap: () {
+                        setState(() {
+                          _selectedLang = _selectedLang == 'EN' ? 'AR' : 'EN';
+                        });
+                      },
+                      borderRadius: BorderRadius.circular(20),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: Colors.white.withOpacity(0.12),
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(color: Colors.white.withOpacity(0.2)),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.language, color: Color(0xFFD4AF37), size: 16),
+                            const SizedBox(width: 6),
+                            Text(
+                              _selectedLang == 'EN' ? 'العربية' : 'English',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              const Spacer(flex: 1),
+
+              // Main Logo & Title Header
+              Column(
+                children: [
+                  Image.asset(
+                    'assets/logo-main.png',
+                    height: 80,
+                    errorBuilder: (context, error, stackTrace) => Column(
+                      children: const [
+                        Icon(Icons.account_balance, color: Color(0xFFD4AF37), size: 64),
+                        SizedBox(height: 8),
+                        Text(
+                          'THE HOUSING BANK',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 1.5,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              const Text(
-                'Welcome to Digital Banking',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Secure, Fast & Seamless Financial Experience',
-                style: TextStyle(
-                  color: Colors.grey.shade400,
-                  fontSize: 14,
-                ),
+                  const SizedBox(height: 16),
+                  const Text(
+                    'ISKAN MOBILE',
+                    style: TextStyle(
+                      color: Color(0xFFD4AF37),
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      letterSpacing: 2.5,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Your Premier Mobile Banking Experience',
+                    style: TextStyle(
+                      color: Colors.grey.shade400,
+                      fontSize: 14,
+                    ),
+                  ),
+                ],
               ),
 
-              const Spacer(),
+              const Spacer(flex: 2),
 
-              // Quick Pre-login services
+              // Quick Pre-login services matching Figma Design
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Container(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 16),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.05),
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: Colors.white.withOpacity(0.1)),
+                    color: Colors.white.withOpacity(0.06),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: Colors.white.withOpacity(0.12)),
                   ),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Quick Services',
-                        style: TextStyle(
-                          color: Color(0xFFD4AF37),
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
                       Row(
-                        mainAxisAlignment: MainStateAxisAlignment.spaceAround,
+                        mainAxisAlignment: MainState.spaceAround,
                         children: [
-                          _buildQuickAction(Icons.location_on_outlined, 'ATM/Branch'),
-                          _buildQuickAction(Icons.currency_exchange_outlined, 'FX Rates'),
-                          _buildQuickAction(Icons.contact_support_outlined, 'Help Center'),
-                          _buildQuickAction(Icons.qr_code_scanner, 'Quick Scan'),
+                          _buildQuickAction(Icons.flash_on, 'CliQ Pay'),
+                          _buildQuickAction(Icons.receipt, 'eFAWATEER'),
+                          _buildQuickAction(Icons.location_on_outlined, 'Locate Us'),
+                          _buildQuickAction(Icons.headset_mic_outlined, 'Contact Us'),
                         ],
                       ),
                     ],
@@ -93,16 +152,16 @@ class LoginLaunchPage extends StatelessWidget {
                 ),
               ),
 
-              const Spacer(),
+              const SizedBox(height: 28),
 
-              // Action Buttons
+              // Bottom Action Buttons
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Column(
                   children: [
                     SizedBox(
                       width: double.infinity,
-                      height: 52,
+                      height: 54,
                       child: ElevatedButton(
                         onPressed: () {
                           Navigator.push(
@@ -114,24 +173,24 @@ class LoginLaunchPage extends StatelessWidget {
                           backgroundColor: const Color(0xFFD4AF37),
                           foregroundColor: Colors.black,
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(14),
                           ),
-                          elevation: 2,
+                          elevation: 3,
                         ),
                         child: const Text(
                           'LOG IN',
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            letterSpacing: 1.1,
+                            letterSpacing: 1.2,
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 14),
                     SizedBox(
                       width: double.infinity,
-                      height: 52,
+                      height: 54,
                       child: OutlinedButton(
                         onPressed: () {
                           Navigator.push(
@@ -143,7 +202,7 @@ class LoginLaunchPage extends StatelessWidget {
                           foregroundColor: Colors.white,
                           side: const BorderSide(color: Color(0xFFD4AF37), width: 1.5),
                           shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(14),
                           ),
                         ),
                         child: const Text(
@@ -160,7 +219,7 @@ class LoginLaunchPage extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 32),
+              const SizedBox(height: 24),
             ],
           ),
         ),
@@ -169,25 +228,31 @@ class LoginLaunchPage extends StatelessWidget {
   }
 
   Widget _buildQuickAction(IconData icon, String label) {
-    return Column(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.08),
-            shape: BoxShape.circle,
+    return InkWell(
+      onTap: () {},
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFD4AF37).withOpacity(0.15),
+              shape: BoxShape.circle,
+              border: Border.all(color: const Color(0xFFD4AF37).withOpacity(0.3)),
+            ),
+            child: Icon(icon, color: const Color(0xFFD4AF37), size: 22),
           ),
-          child: Icon(icon, color: Colors.white, size: 22),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          label,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 12,
+          const SizedBox(height: 8),
+          Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

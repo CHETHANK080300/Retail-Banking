@@ -53,9 +53,9 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A), // Dark luxury theme background
+      backgroundColor: const Color(0xFF0A1128), // Dark luxury theme background
       body: Stack(
-        fit: StackTrace.absolute,
+        fit: StackFit.expand,
         children: [
           // Background splash image
           Positioned.fill(
@@ -63,7 +63,7 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
               'assets/splash.png',
               fit: BoxFit.cover,
               errorBuilder: (context, error, stackTrace) => Container(
-                color: const Color(0xFF0F172A),
+                color: const Color(0xFF0A1128),
               ),
             ),
           ),
@@ -87,7 +87,7 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
             child: FadeTransition(
               opacity: _fadeAnimation,
               child: Column(
-                mainAxisAlignment: MainStateAxisAlignment.center,
+                mainAxisAlignment: MainState.center,
                 children: [
                   Image.asset(
                     'assets/logo-main.png',
